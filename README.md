@@ -1,7 +1,7 @@
 # Inelastic Dark Matter MCP Server
 
 [![CI](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml/badge.svg)](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml)
-`analysis` `trial` `physics` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-mcp-servers/)
+`analysis` `trial` `physics` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/)
 
 **Q2C Bridge: Particle physics → Cosmological observables**
 
@@ -128,7 +128,7 @@ hermes mcp test inelastic_dm
 ```
 
 Claude Desktop, Codex, ChatGPT, Antigravity and hep-genesis-agent: see
-[the library site](https://hep-ke.github.io/hep-mcp-servers/#connect).
+[the library site](https://hep-ke.github.io/hep-servers/#connect).
 
 ## Run on HPC
 
