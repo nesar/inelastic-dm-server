@@ -1,7 +1,7 @@
 # Inelastic Dark Matter MCP Server
 
 [![CI](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml/badge.svg)](https://github.com/nesar/inelastic-dm-server/actions/workflows/ci.yml)
-`analysis` `trial` `physics` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/)
+`analysis` `trial` `particle-physics` `HPC`  ·  part of the [HEP-KE MCP server library](https://hep-ke.github.io/hep-servers/)
 
 **Q2C Bridge: Particle physics → Cosmological observables**
 
@@ -16,7 +16,7 @@ higgsino** interpretation.
 | | |
 |---|---|
 | Category | analysis, trial |
-| Domain | physics |
+| Domain | particle physics |
 | HPC dispatch | yes (IRI + Globus via hep-genesis) |
 | Skill prefix | `idm` (`list_idm_skills`, `load_idm_skill`) |
 | Default port | `8008` (streamable-http) |
