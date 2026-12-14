@@ -28,10 +28,10 @@ not the LZ count; combine it with `direct_detection.consistent_with_1_event`.
 ## 3. Map the plane
 `scan_mass_splitting(m_chi_min=900, m_chi_max=1500, delta_min=300,
 delta_max=420, n_points=25)` (zoomed on the window; default range is
-500-2000 GeV x 100-500 keV) then `plot_constraint_summary()` - it reads
-`output/scan_idm.npz` written by the scan. Report `viable_points`,
+500-2000 GeV x 100-500 keV) then `plot_constraint_summary(scan_file=...)`
+with the `scan_file` the scan returned. Report `viable_points`,
 `best_fit_region` and the `best_fit` (m_chi, delta) from the plot result.
-Each new scan overwrites `output/scan_idm.npz`.
+Each new scan into the same `output_dir` overwrites `scan_idm.npz`.
 
 ## 4. Signatures that test the hypothesis
 - `predict_recoil(m_chi_GeV, delta_keV)`: E_R_peak (315 keV for 1100/350),

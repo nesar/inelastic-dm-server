@@ -65,7 +65,7 @@ keV, σ_n in cm², σv in cm³/s (0 = automatic higgsino value).
 | `predict_recoil` | Differential recoil spectrum for inelastic DM on xenon (HPC-dispatchable) |
 | `compute_relic_density` | Thermal freeze-out Ω h² vs Planck |
 | `check_all_constraints` | All constraints simultaneously (relic + LZ + Fermi + CMB) |
-| `scan_mass_splitting` | (m_χ, δ) parameter space scan → `output/scan_idm.npz` (HPC-dispatchable) |
+| `scan_mass_splitting` | (m_χ, δ) parameter space scan → `<output_dir>/scan_idm.npz` (HPC-dispatchable) |
 | `predict_annual_modulation` | Seasonal rate variation for inelastic DM (HPC-dispatchable) |
 | `plot_recoil_spectrum` | Generate spectrum plot (PNG) |
 | `plot_constraint_summary` | Combined exclusion plot from scan (PNG) |
@@ -108,8 +108,8 @@ uv sync                                  # creates this server's own .venv from 
 
 The server now runs on the standard MCP SDK v1 (`mcp>=1.27,<2`, FastMCP) from
 `.venv`; the previous `.venv2` / `MCPServer` (SDK v2) setup is no longer used.
-Scan and plot outputs go to `output/` under the directory the server runs
-in (`run_server.sh` runs from the repo root).
+The scan and plot tools write into the `output_dir` the client passes (e.g.
+the agent's run directory), never into the repo.
 
 ## Connect a client
 
@@ -151,7 +151,7 @@ JSON out, numpy/scipy physics only):
 - **Server-side (your own machine)**: `auth_status`, then
   `set_dispatch("perlmutter" | "polaris")`; the three tools above then run
   their kernel as one facility job (the scan still writes
-  `output/scan_idm.npz` locally). Needs the hep-genesis backend in this
+  `<output_dir>/scan_idm.npz` locally). Needs the hep-genesis backend in this
   environment (`uv pip install -e <hep-genesis-agent>/backend[iri]`).
 
 No SSH, no batch scripts, no credentials in the server. Details: the
@@ -184,8 +184,8 @@ edit them per server.
   LZ count from `direct_detection`.
 - Indirect detection uses tabulated Fermi-LAT dSph limits (no J-factor
   uncertainty); the CMB bound is a single p_ann limit.
-- The scan and plot tools write to fixed names in `output/` (no output_dir
-  argument); a new scan overwrites the previous one.
+- The scan and plot tools write fixed file names into the `output_dir` you
+  pass; a new scan into the same directory overwrites the previous one.
 
 ## Citation and license
 
