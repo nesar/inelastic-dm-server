@@ -501,7 +501,7 @@ def plot_recoil_spectrum_tool(
 
 
 def plot_constraint_summary_tool(
-    scan_file="output/scan_idm.npz",
+    scan_file,
     output_dir="output",
 ):
     """Plot the combined constraint summary from a parameter scan."""

@@ -92,13 +92,13 @@ def test_recoil_and_modulation_tools():
     assert m["modulation"]["peak_day"] == 153 and "daily_rates" not in m
 
 
-def test_scan_and_plot_tools(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)  # the scan / plot tools write to ./output
-    s = json.loads(idm.scan_mass_splitting(n_points=8))
+def test_scan_and_plot_tools(tmp_path):
+    s = json.loads(idm.scan_mass_splitting(str(tmp_path), n_points=8))
+    assert s["scan_file"].startswith(str(tmp_path))
     assert os.path.isfile(s["scan_file"])
     assert s["results_summary"]["total_points"] == 64
     assert 0 < s["results_summary"]["viable_points"] < 64
-    p = json.loads(idm.plot_constraint_summary(scan_file=s["scan_file"]))
+    p = json.loads(idm.plot_constraint_summary(str(tmp_path), scan_file=s["scan_file"]))
     assert os.path.isfile(p["plot_file"]) and p["plot_file"].endswith("constraint_summary.png")
-    q = json.loads(idm.plot_recoil_spectrum(m_chi_GeV=1100.0, delta_keV=350.0))
+    q = json.loads(idm.plot_recoil_spectrum(str(tmp_path), m_chi_GeV=1100.0, delta_keV=350.0))
     assert os.path.isfile(q["plot_file"])

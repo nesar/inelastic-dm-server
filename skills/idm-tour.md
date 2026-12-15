@@ -34,7 +34,7 @@ Contrast `delta_keV=0` (elastic): ~1e7 LZ events and Fermi/CMB excluded.
 E_R = 315 keV; v_min at 248 keV = 762 km/s, just below v_esc + v_E = 776
 km/s (accessible); P(>= 1 event) = 0.86.
 `plot_recoil_spectrum(m_chi_GeV=1100, delta_keV=350)` ->
-`output/recoil_spectrum.png` (inelastic vs elastic, LZ ROI, efficiency panel).
+`<output_dir>/recoil_spectrum.png` (inelastic vs elastic, LZ ROI, efficiency panel).
 
 ## 5. Annual modulation
 `predict_annual_modulation(m_chi_GeV=1100, delta_keV=350, E_R_keV=248)` ->
@@ -44,9 +44,9 @@ inelastic scattering is almost fully modulated); on the LZ event date
 
 ## 6. Parameter plane
 `scan_mass_splitting()` (500-2000 GeV x 100-500 keV, 15 x 15) ->
-`output/scan_idm.npz`; 45 / 225 points pass relic + indirect, 2 also predict
-0.3-5 LZ events. `plot_constraint_summary()` (reads
-`output/scan_idm.npz`) -> `output/constraint_summary.png`, best fit near
+`<output_dir>/scan_idm.npz`; 45 / 225 points pass relic + indirect, 2 also predict
+0.3-5 LZ events. `plot_constraint_summary(scan_file=...)`
+-> `<output_dir>/constraint_summary.png`, best fit near
 m_chi = 1250 GeV, delta = 357 keV.
 
 ## Report

@@ -82,8 +82,7 @@ def test_scan_tool_uses_kernel_result_when_dispatched(tmp_path, monkeypatch):
     and writes the same NPZ it writes locally (engine replaced by the kernel)."""
     import mcp_server.dispatch as dispatch
 
-    monkeypatch.chdir(tmp_path)
-    local = json.loads(idm.scan_mass_splitting(800, 1400, 200, 400, 4))
+    local = json.loads(idm.scan_mass_splitting(str(tmp_path), 800, 1400, 200, 400, 4))
     local_npz = dict(np.load(local["scan_file"]))
     calls = []
 
@@ -94,7 +93,7 @@ def test_scan_tool_uses_kernel_result_when_dispatched(tmp_path, monkeypatch):
 
     monkeypatch.setitem(dispatch._state, "site", "polaris")
     monkeypatch.setattr(dispatch, "run_kernel", fake_run_kernel)
-    remote = json.loads(idm.scan_mass_splitting(800, 1400, 200, 400, 4))
+    remote = json.loads(idm.scan_mass_splitting(str(tmp_path), 800, 1400, 200, 400, 4))
     assert calls == ["idm.kernels.scan_mass_splitting"]
     assert remote == local
     for key, arr in np.load(remote["scan_file"]).items():

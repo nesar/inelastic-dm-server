@@ -13,8 +13,9 @@ matching kernel in tools/idm/kernels.py on the facility.
 from __future__ import annotations
 
 import json
+from typing import Annotated
 
-from pydantic import validate_call
+from pydantic import Field, validate_call
 
 from ..idm_tools import (
     check_all_constraints_tool,
@@ -37,6 +38,8 @@ __all__ = [
     "plot_recoil_spectrum",
     "plot_constraint_summary",
 ]
+
+OutputDir = Annotated[str, Field(min_length=1, description="Directory where output files are written.")]
 
 _PIP = ["numpy", "scipy", "pydantic"]  # pydantic: the family __init__ is imported on the node
 
@@ -164,6 +167,7 @@ def check_all_constraints(
 
 @validate_call
 def scan_mass_splitting(
+    output_dir: OutputDir,
     m_chi_min: float = 500.0,
     m_chi_max: float = 2000.0,
     delta_min: float = 100.0,
@@ -171,6 +175,8 @@ def scan_mass_splitting(
     n_points: int = 15,
 ) -> str:
     """Scan the (m_chi, delta) parameter plane checking all constraints.
+
+    Writes <output_dir>/scan_idm.npz (returned as scan_file).
 
     Parameters:
         m_chi_min/max: WIMP mass range [GeV]
@@ -186,6 +192,7 @@ def scan_mass_splitting(
     return json.dumps(scan_mass_splitting_tool(
         m_chi_min, m_chi_max, n_points,
         delta_min, delta_max, n_points,
+        output_dir=output_dir,
         grid=grid,
     ), indent=2, default=str)
 
@@ -215,6 +222,7 @@ def predict_annual_modulation(
 
 @validate_call
 def plot_recoil_spectrum(
+    output_dir: OutputDir,
     m_chi_GeV: float = 1100.0,
     delta_keV: float = 350.0,
 ) -> str:
@@ -224,17 +232,20 @@ def plot_recoil_spectrum(
         m_chi_GeV: WIMP mass [GeV]
         delta_keV: Mass splitting [keV]
     """
-    return json.dumps(plot_recoil_spectrum_tool(m_chi_GeV, delta_keV),
+    return json.dumps(plot_recoil_spectrum_tool(m_chi_GeV, delta_keV, output_dir=output_dir),
                       indent=2, default=str)
 
 
 @validate_call
-def plot_constraint_summary(scan_file: str = "output/scan_idm.npz") -> str:
+def plot_constraint_summary(
+    output_dir: OutputDir,
+    scan_file: Annotated[str, Field(min_length=1, description="scan_file returned by scan_mass_splitting.")],
+) -> str:
     """Plot the combined constraint summary from a parameter space scan. Returns PNG path.
 
     Call scan_mass_splitting first to generate the scan data.
     """
-    return json.dumps(plot_constraint_summary_tool(scan_file),
+    return json.dumps(plot_constraint_summary_tool(scan_file, output_dir=output_dir),
                       indent=2, default=str)
 
 

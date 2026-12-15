@@ -55,7 +55,7 @@ the local tools (unit-tested).
 1. `auth_status` -> IRI + transfer tokens must be "available".
 2. `set_dispatch("perlmutter" | "polaris")`. `scan_mass_splitting`,
    `predict_recoil` and `predict_annual_modulation` now run their kernel as
-   one facility job; the scan still writes `output/scan_idm.npz` locally, so
+   one facility job; the scan still writes `<output_dir>/scan_idm.npz` locally, so
    `plot_constraint_summary` works unchanged. Every other tool stays local.
    `set_dispatch("local")` to undo.
 3. Never blind-retry a failed dispatch: surface the error. A walltime
